@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MPU6050 Racing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="ui">
+  <div id="startScreen">
+    <h1>🏎️ NITRO RUSH</h1>
+    <p>Tilt to Steer • Lean Forward to Accelerate</p>
+    <button id="connectBtn">🔌 Connect Controller</button>
+  </div>
+  <div id="hud" style="display:none;">
+    <div id="speedometer">
+      <div id="needle"></div>
+      <div id="speedValue">0</div>
+      <div id="speedLabel">KM/H</div>
+    </div>
+    <div id="scoreBoard">
+      <div class="stat">SCORE: <span id="score">0</span></div>
+      <div class="stat">DIST: <span id="distance">0</span>m</div>
+      <div class="stat" id="nitro">⚡ NITRO</div>
+    </div>
+  </div>
+  <div id="countdown"></div>
+</div>
+
+<audio id="bgm" src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" loop></audio>
+<audio id="crash" src="https://cdn.pixabay.com/audio/2022/03/15/audio_4c0c4a6b9c.mp3"></audio>
+<audio id="engine" src="https://cdn.pixabay.com/audio/2022/03/24/audio_c8c8a73467.mp3" loop></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="game.js"></script>
+
+</body>
+</html>
