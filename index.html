@@ -1,38 +1,104 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>MPU6050 Racing</title>
+  <meta charset="UTF-8">
+  <title>TiltDrive — MPU6050 Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Barlow+Condensed:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div id="ui">
+
+  <!-- START SCREEN -->
   <div id="startScreen">
-    <h1>🏎️ NITRO RUSH</h1>
-    <p>Tilt to Steer • Lean Forward to Accelerate</p>
-    <button id="connectBtn">🔌 Connect Controller</button>
+    <div class="start-inner">
+      <div class="tag">EMBEDDED SYSTEMS · BCSE305L</div>
+      <h1>TILT<span>DRIVE</span></h1>
+      <p class="subtitle">MPU6050 Motion-Controlled Racing</p>
+      <div class="controls-grid">
+        <div class="ctrl-item">
+          <div class="ctrl-icon">↙</div>
+          <div class="ctrl-label">Tilt Left<br><span>Steer Left</span></div>
+        </div>
+        <div class="ctrl-item">
+          <div class="ctrl-icon">↗</div>
+          <div class="ctrl-label">Lean Forward<br><span>Accelerate</span></div>
+        </div>
+        <div class="ctrl-item">
+          <div class="ctrl-icon">↘</div>
+          <div class="ctrl-label">Tilt Right<br><span>Steer Right</span></div>
+        </div>
+        <div class="ctrl-item">
+          <div class="ctrl-icon">⚡</div>
+          <div class="ctrl-label">Shake / Space<br><span>Nitro Boost</span></div>
+        </div>
+      </div>
+      <button id="connectBtn">Connect Controller</button>
+      <p class="note">Chrome browser required · Arduino Nano via USB</p>
+    </div>
   </div>
+
+  <!-- HUD -->
   <div id="hud" style="display:none;">
+    <div id="multiplierHUD">
+      <span id="multDisplay">1x</span>
+      <span id="multLabel">MULTIPLIER</span>
+    </div>
+    <div id="nitroHUD">
+      <button id="nitroBtn" onclick="activateNitro()">⚡ NITRO</button>
+      <div id="nitroBarBg"><div id="nitroBar"></div></div>
+      <div id="nitroLabel">SPACE / SHAKE</div>
+    </div>
     <div id="speedometer">
       <div id="needle"></div>
       <div id="speedValue">0</div>
       <div id="speedLabel">KM/H</div>
     </div>
     <div id="scoreBoard">
-      <div class="stat">SCORE: <span id="score">0</span></div>
-      <div class="stat">DIST: <span id="distance">0</span>m</div>
-      <div class="stat" id="nitro">⚡ NITRO</div>
+      <div class="stat-block">
+        <div class="stat-label">SCORE</div>
+        <div class="stat-value" id="score">0</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-block">
+        <div class="stat-label">DISTANCE</div>
+        <div class="stat-value"><span id="distance">0</span><span class="unit">m</span></div>
+      </div>
     </div>
   </div>
+
+  <!-- CLOSE CALL FLASH -->
+  <div id="closeCall" style="display:none;">CLOSE CALL! +500</div>
+
+  <!-- COUNTDOWN -->
   <div id="countdown"></div>
+
+  <!-- GAME OVER -->
+  <div id="gameOver" style="display:none;">
+    <div class="go-panel">
+      <div class="go-label">GAME OVER</div>
+      <div class="go-results">
+        <div class="go-result">
+          <span class="go-result-label">SCORE</span>
+          <span class="go-result-val" id="finalScore">0</span>
+        </div>
+        <div class="go-result">
+          <span class="go-result-label">DISTANCE</span>
+          <span class="go-result-val" id="finalDist">0m</span>
+        </div>
+      </div>
+      <button id="restartBtn">RESTART</button>
+    </div>
+  </div>
+
 </div>
 
-<audio id="bgm" src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" loop></audio>
-<audio id="crash" src="https://cdn.pixabay.com/audio/2022/03/15/audio_4c0c4a6b9c.mp3"></audio>
-<audio id="engine" src="https://cdn.pixabay.com/audio/2022/03/24/audio_c8c8a73467.mp3" loop></audio>
+<audio id="bgm"    src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" loop></audio>
+<audio id="crash"  src="https://cdn.pixabay.com/audio/2022/01/18/audio_d0c6ff1c23.mp3"></audio>
+<audio id="engine" src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" loop></audio>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="game.js"></script>
-
 </body>
 </html>
